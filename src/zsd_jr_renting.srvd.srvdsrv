@@ -1,0 +1,5 @@
+@EndUserText.label: 'RENTING'
+define service ZSD_JR_RENTING {
+  expose ZVI_RENTING     as Cars;
+  expose ZV_DET_CUSTOMER as Customers;
+}

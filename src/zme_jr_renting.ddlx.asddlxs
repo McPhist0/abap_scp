@@ -1,0 +1,79 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+typeName: 'Coche',
+typeNamePlural: 'Coches',
+typeImageUrl: '',
+imageUrl: 'Imagen',
+title: {
+    type: #STANDARD,
+    label: '',
+    iconUrl:'',
+    criticality: '',
+    criticalityRepresentation: #WITHOUT_ICON,
+    value: 'Marca',
+    valueQualifier: '',
+    targetElement: '',
+    url:''
+},
+description:{
+    type: #STANDARD,
+    label: '',
+    iconUrl:'',
+    criticality: '',
+    criticalityRepresentation:#WITHOUT_ICON,
+    value: 'Modelo',
+    valueQualifier: '',
+    targetElement: '',
+    url:''
+}
+}
+@Search.searchable: true
+annotate view ZVI_RENTING with
+{
+  @UI.facet: [{  id: 'DetallesVehiculo', label: 'Detalles del Vwhiculo', type: #COLLECTION, position: 10 },
+              {  id: 'Vehiculo', parentId: 'DetallesVehiculo', label: 'Detalles', type: #FIELDGROUP_REFERENCE, 
+              targetQualifier: 'DetallesVehiculo' }]
+  
+  @UI.fieldGroup: [{ qualifier:'DetallesVehiculo', position: 10 }]
+  Matricula;
+  
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.valueHelpDefinition: [{
+      entity: { name: 'ZV_BRANDS', element: 'Marca' } }]
+  Marca;
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @Search: {
+      defaultSearchElement: true,
+      ranking: #MEDIUM,
+      fuzzinessThreshold: 0.8
+  }
+  Modelo;
+  @UI.lineItem: [{ position: 30, importance: #MEDIUM }]
+  Color;
+  @UI.lineItem: [{ position: 40, importance: #LOW }]
+  Motor;
+  @UI.lineItem: [{ position: 50, importance: #LOW }]
+  Potencia;
+  @UI.lineItem: [{ position: 60, importance: #HIGH }]
+  Precio;
+  @UI.lineItem: [{ position: 70, importance: #HIGH }]
+  Moneda;
+  @UI.lineItem: [{ position: 80, importance: #HIGH }]
+  Alquilado;
+  @UI.lineItem: [{ position: 90, importance: #HIGH, label: 'Estado', criticality: 'TiempoRenta' }]
+  TiempoRenta;
+  
+  @UI.fieldGroup: [{ qualifier:'DetallesVehiculo', position: 20 }]
+  Combustible;
+  
+  @UI.fieldGroup: [{ qualifier:'DetallesVehiculo', position: 30 }]
+  Consumo;
+
+  @UI.fieldGroup: [{ qualifier:'DetallesVehiculo', position: 40 }]
+  fechafabricacion;
+
+  @UI.fieldGroup: [{ qualifier:'DetallesVehiculo', position: 50 }]
+  Puertas;
+
+}
